@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       OCR Web — Image to Text Converter
+       A modern, client-side OCR tool powered by Tesseract.js
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+  <!-- SEO Meta Tags -->
+  <title>OCR Web — Free Online Image to Text Converter | Extract Text Instantly</title>
+  <meta name="description" content="Convert images to text instantly with OCR Web. Free, private, and browser-based OCR tool. Supports 100+ languages. No uploads to servers — all processing happens in your browser." />
+  <meta name="keywords" content="OCR, image to text, text extraction, optical character recognition, free OCR, online OCR, Tesseract, text converter" />
+  <meta name="author" content="OCR Web" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="OCR Web — Free Online Image to Text Converter" />
+  <meta property="og:description" content="Convert images to text instantly. Free, private, browser-based OCR supporting 100+ languages." />
+  <meta property="og:url" content="https://ocrweb.app" />
+  <meta property="og:site_name" content="OCR Web" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OCR Web — Free Online Image to Text Converter" />
+  <meta name="twitter:description" content="Convert images to text instantly. Free, private, browser-based OCR supporting 100+ languages." />
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://ocrweb.app" />
+
+  <!-- Favicon (inline SVG as data URI) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23c4b5fd'/%3E%3Cstop offset='100%25' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='20' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-family='sans-serif' font-size='50' font-weight='bold' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "OCR Web",
+    "description": "Free online image to text converter powered by Tesseract.js. Extract text from images directly in your browser with support for 100+ languages.",
+    "url": "https://ocrweb.app",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Client-side OCR processing",
+      "100+ language support",
+      "Drag and drop upload",
+      "Copy to clipboard",
+      "Download as text file",
+      "No server uploads required"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- ============================================================
+       ANIMATED BACKGROUND ORBS
+       ============================================================ -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <!-- ============================================================
+       NAVIGATION BAR
+       ============================================================ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <!-- Logo -->
+      <a href="#" class="navbar-logo" id="nav-logo" aria-label="OCR Web Home">
+        <span class="logo-icon" aria-hidden="true">T</span>
+        <span class="logo-text">OCR Web</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="navbar-links" id="nav-links" role="menubar">
+        <a href="#features" role="menuitem" class="active">Features</a>
+        <a href="#ocr-app" role="menuitem">Extract Text</a>
+        <a href="#how-it-works" role="menuitem">How It Works</a>
+        <a href="#ocr-app" role="menuitem" class="nav-cta">Start Now →</a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="navbar-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+  <header class="hero" id="hero">
+    <div class="hero-content">
+      <!-- Badge -->
+      <div class="hero-badge">
+        <span class="badge-icon" aria-hidden="true">⚡</span>
+        <span>100% Free &amp; Private — No server uploads</span>
+        <span class="badge-dot" aria-hidden="true"></span>
+      </div>
+
+      <!-- Main Heading (single H1) -->
+      <h1 class="hero-title">
+        Turn Images Into<br />
+        <span class="highlight">Editable Text</span>
+      </h1>
+
+      <!-- Description -->
+      <p class="hero-description">
+        Extract text from any image instantly using powerful OCR technology. 
+        Supports 100+ languages, works entirely in your browser — your files never leave your device.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="hero-actions">
+        <a href="#ocr-app" class="btn btn-primary" id="hero-cta-primary">
+          <span aria-hidden="true">🚀</span> Extract Text Now
+        </a>
+        <a href="#how-it-works" class="btn btn-secondary" id="hero-cta-secondary">
+          <span aria-hidden="true">📖</span> How It Works
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats" aria-label="Key statistics">
+        <div class="hero-stat">
+          <div class="stat-value">100+</div>
+          <div class="stat-label">Languages</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-value">∞</div>
+          <div class="stat-label">Free Uses</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-value">0</div>
+          <div class="stat-label">Data Sent</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" aria-hidden="true">
+      <div class="mouse"></div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main>
+    <!-- ========== FEATURES SECTION ========== -->
+    <section class="features" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">✨ Why Choose Us</span>
+          <h2 class="section-title" id="features-heading">Powerful Features</h2>
+          <p class="section-subtitle">
+            Everything you need to extract text from images, built with privacy and speed in mind.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Feature 1 -->
+          <article class="feature-card reveal" id="feature-privacy">
+            <div class="feature-icon purple" aria-hidden="true">🔒</div>
+            <h3>100% Private</h3>
+            <p>All OCR processing runs locally in your browser using Tesseract.js. Your images are never uploaded to any server.</p>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="feature-card reveal" id="feature-multilingual">
+            <div class="feature-icon pink" aria-hidden="true">🌍</div>
+            <h3>100+ Languages</h3>
+            <p>Recognize text in English, Chinese, Japanese, Korean, Arabic, Hindi, and 100+ more languages with high accuracy.</p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="feature-card reveal" id="feature-formats">
+            <div class="feature-icon blue" aria-hidden="true">🖼️</div>
+            <h3>All Image Formats</h3>
+            <p>Upload PNG, JPG, GIF, BMP, WebP, and TIFF images. Drag and drop or click to browse — it's that easy.</p>
+          </article>
+
+          <!-- Feature 4 -->
+          <article class="feature-card reveal" id="feature-fast">
+            <div class="feature-icon mint" aria-hidden="true">⚡</div>
+            <h3>Lightning Fast</h3>
+            <p>Get results in seconds with optimized WebAssembly-powered OCR. Watch real-time progress as text is extracted.</p>
+          </article>
+
+          <!-- Feature 5 -->
+          <article class="feature-card reveal" id="feature-export">
+            <div class="feature-icon peach" aria-hidden="true">📥</div>
+            <h3>Easy Export</h3>
+            <p>Copy extracted text to your clipboard with one click, or download it as a .txt file for immediate use.</p>
+          </article>
+
+          <!-- Feature 6 -->
+          <article class="feature-card reveal" id="feature-free">
+            <div class="feature-icon rose" aria-hidden="true">💎</div>
+            <h3>Completely Free</h3>
+            <p>No sign-up, no subscription, no limits. Use OCR Web as many times as you want, forever — no strings attached.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== OCR APPLICATION SECTION ========== -->
+    <section class="ocr-app" id="ocr-app" aria-labelledby="ocr-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">🔤 Text Extraction</span>
+          <h2 class="section-title" id="ocr-heading">Extract Text from Images</h2>
+          <p class="section-subtitle">
+            Upload an image, select your language, and let our OCR engine do the rest.
+          </p>
+        </div>
+
+        <div class="ocr-container reveal">
+          <!-- ===== LEFT: Upload Panel ===== -->
+          <div class="upload-panel" id="upload-panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="icon" aria-hidden="true">📤</span>
+                <span>Upload Image</span>
+              </div>
+            </div>
+
+            <div class="panel-body">
+              <!-- Drop Zone -->
+              <div class="drop-zone" id="drop-zone" role="button" tabindex="0" aria-label="Click or drag and drop an image to upload">
+                <div class="upload-icon" aria-hidden="true">📸</div>
+                <h3>Drop your image here</h3>
+                <p>or click to browse files</p>
+                <div class="file-types" aria-label="Supported file formats">
+                  <span class="file-type-badge">PNG</span>
+                  <span class="file-type-badge">JPG</span>
+                  <span class="file-type-badge">GIF</span>
+                  <span class="file-type-badge">BMP</span>
+                  <span class="file-type-badge">WebP</span>
+                  <span class="file-type-badge">TIFF</span>
+                </div>
+
+                <!-- Hidden File Input -->
+                <input
+                  type="file"
+                  id="file-input"
+                  accept="image/png,image/jpeg,image/jpg,image/gif,image/bmp,image/webp,image/tiff"
+                  class="sr-only"
+                  aria-label="Select image file"
+                />
+              </div>
+
+              <!-- Image Preview -->
+              <div class="image-preview" id="image-preview">
+                <img id="preview-img" src="" alt="Uploaded image preview" loading="lazy" />
+                <button class="remove-image" id="remove-image" aria-label="Remove uploaded image" title="Remove image">✕</button>
+              </div>
+
+              <!-- OCR Controls -->
+              <div class="ocr-controls">
+                <div class="select-wrapper">
+                  <label for="language-select" class="sr-only">OCR Language</label>
+                  <select id="language-select" aria-label="Select OCR language">
+                    <option value="eng" selected>English</option>
+                    <option value="chi_sim">Chinese (Simplified)</option>
+                    <option value="chi_tra">Chinese (Traditional)</option>
+                    <option value="jpn">Japanese</option>
+                    <option value="kor">Korean</option>
+                    <option value="ara">Arabic</option>
+                    <option value="hin">Hindi</option>
+                    <option value="fra">French</option>
+                    <option value="deu">German</option>
+                    <option value="spa">Spanish</option>
+                    <option value="por">Portuguese</option>
+                    <option value="ita">Italian</option>
+                    <option value="rus">Russian</option>
+                    <option value="nld">Dutch</option>
+                    <option value="pol">Polish</option>
+                    <option value="tur">Turkish</option>
+                    <option value="vie">Vietnamese</option>
+                    <option value="tha">Thai</option>
+                    <option value="ind">Indonesian</option>
+                    <option value="ukr">Ukrainian</option>
+                  </select>
+                </div>
+
+                <button class="btn-extract" id="extract-btn" disabled aria-label="Extract text from image">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <span class="btn-text">🔍 Extract Text</span>
+                </button>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="progress-container" id="progress-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-info">
+                  <div class="progress-status">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span id="progress-status-text">Preparing...</span>
+                  </div>
+                  <span class="progress-percent" id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="progress-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== RIGHT: Result Panel ===== -->
+          <div class="result-panel" id="result-panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="icon" aria-hidden="true">📄</span>
+                <span>Extracted Text</span>
+              </div>
+              <div class="result-actions">
+                <button class="action-btn" id="copy-btn" aria-label="Copy text to clipboard" title="Copy to clipboard">
+                  <span aria-hidden="true">📋</span> Copy
+                </button>
+                <button class="action-btn" id="download-btn" aria-label="Download text as file" title="Download as .txt">
+                  <span aria-hidden="true">💾</span> Download
+                </button>
+                <button class="action-btn" id="clear-btn" aria-label="Clear extracted text" title="Clear result">
+                  <span aria-hidden="true">🗑️</span> Clear
+                </button>
+              </div>
+            </div>
+
+            <div class="result-body" id="result-body">
+              <!-- Empty State -->
+              <div class="empty-state" id="empty-state">
+                <div class="empty-icon" aria-hidden="true">📝</div>
+                <h3>No text extracted yet</h3>
+                <p>Upload an image and click "Extract Text" to see the results here.</p>
+              </div>
+
+              <!-- Result Textarea (hidden initially) -->
+              <textarea
+                class="result-textarea"
+                id="result-textarea"
+                style="display: none;"
+                placeholder="Extracted text will appear here..."
+                aria-label="Extracted OCR text"
+                spellcheck="true"
+              ></textarea>
+
+              <!-- Result Meta (hidden initially) -->
+              <div class="result-meta" id="result-meta" style="display: none;">
+                <span id="char-count">0 characters</span>
+                <span id="word-count">0 words</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS SECTION ========== -->
+    <section class="how-it-works" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">🧩 Simple Process</span>
+          <h2 class="section-title" id="how-heading">How It Works</h2>
+          <p class="section-subtitle">
+            Three simple steps to extract text from any image.
+          </p>
+        </div>
+
+        <div class="steps-container reveal">
+          <!-- Step 1 -->
+          <div class="step-card" id="step-upload">
+            <div class="step-number" aria-hidden="true">1</div>
+            <h3>Upload Image</h3>
+            <p>Drag and drop your image or click to browse. Supports PNG, JPG, GIF, BMP, WebP, and TIFF formats up to 10MB.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-card" id="step-process">
+            <div class="step-number" aria-hidden="true">2</div>
+            <h3>Process OCR</h3>
+            <p>Select your language and click Extract. Our engine analyzes the image using advanced pattern recognition to detect text.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-card" id="step-export">
+            <div class="step-number" aria-hidden="true">3</div>
+            <h3>Copy or Download</h3>
+            <p>Review the extracted text, edit if needed, then copy to clipboard or download as a text file. It's that simple!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-content">
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-icon" aria-hidden="true">T</span>
+            <span class="logo-text">OCR Web</span>
+          </div>
+          <p>
+            Free, private, and powerful image-to-text conversion. 
+            Built with Tesseract.js — all processing happens in your browser.
+          </p>
+        </div>
+
+        <!-- Product Column -->
+        <div class="footer-column">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#ocr-app">Extract Text</a>
+          <a href="#how-it-works">How It Works</a>
+        </div>
+
+        <!-- Resources Column -->
+        <div class="footer-column">
+          <h4>Resources</h4>
+          <a href="https://tesseract.projectnaptha.com/" target="_blank" rel="noopener noreferrer">Tesseract.js Docs</a>
+          <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          <a href="#features">Supported Formats</a>
+        </div>
+
+        <!-- Legal Column -->
+        <div class="footer-column">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 OCR Web. All rights reserved. Built with ❤️ and Tesseract.js</p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="#" aria-label="GitHub" title="GitHub">🐙</a>
+          <a href="#" aria-label="Twitter" title="Twitter">🐦</a>
+          <a href="#" aria-label="LinkedIn" title="LinkedIn">💼</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       TOAST NOTIFICATION CONTAINER
+       ============================================================ -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ============================================================
+       SCRIPTS
+       ============================================================ -->
+  <!-- Tesseract.js CDN (OCR Engine) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+
+  <!-- Application Script -->
+  <script src="script.js" defer></script>
+</body>
+</html>
